@@ -1,0 +1,102 @@
+{
+  "perfiles": [
+    {
+      "id": 1,
+      "nombre": "Administrador",
+      "activo": true,
+      "createdAt": "2025-01-01T10:00:00.000Z",
+      "updatedAt": "2025-01-10T12:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "nombre": "Editor",
+      "activo": true,
+      "createdAt": "2025-02-01T09:00:00.000Z",
+      "updatedAt": "2025-02-05T16:45:00.000Z"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Ana Pérez",
+      "email": "ana.perez@example.com",
+      "perfilId": 1,
+      "activo": true,
+      "createdAt": "2025-03-01T08:15:00.000Z",
+      "updatedAt": "2025-03-02T11:20:00.000Z"
+    },
+    {
+      "id": 2,
+      "nombre": "Luis Gómez",
+      "email": "luis.gomez@example.com",
+      "perfilId": 2,
+      "activo": true,
+      "createdAt": "2025-03-10T14:00:00.000Z",
+      "updatedAt": "2025-03-12T09:40:00.000Z"
+    }
+  ],
+  "estados": [
+    {
+      "id": 1,
+      "nombre": "Publicado",
+      "activo": true,
+      "createdAt": "2025-01-15T10:00:00.000Z",
+      "updatedAt": "2025-01-20T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "nombre": "Borrador",
+      "activo": true,
+      "createdAt": "2025-01-15T10:00:00.000Z",
+      "updatedAt": "2025-01-20T10:00:00.000Z"
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "Tecnología",
+      "descripcion": "Noticias sobre tecnología y gadgets",
+      "activo": true,
+      "createdAt": "2025-02-20T12:00:00.000Z",
+      "updatedAt": "2025-02-22T12:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "nombre": "Deportes",
+      "descripcion": "Cobertura de eventos deportivos",
+      "activo": true,
+      "createdAt": "2025-02-21T12:00:00.000Z",
+      "updatedAt": "2025-02-23T12:00:00.000Z"
+    }
+  ],
+  "noticias": [
+    {
+      "id": 1,
+      "titulo": "Lanzamiento de nuevo smartphone",
+      "contenido": "La marca X anunció su nuevo modelo con cámara avanzada...",
+      "categoriaId": 1,
+      "estadoId": 1,
+      "autorId": 1,
+      "tags": ["smartphone", "tecnología"],
+      "fechaPublicacion": "2025-03-05T10:30:00.000Z",
+      "activo": true,
+      "createdAt": "2025-03-04T18:00:00.000Z",
+      "updatedAt": "2025-03-05T10:25:00.000Z"
+    },
+    {
+      "id": 2,
+      "titulo": "Final del torneo nacional",
+      "contenido": "El equipo Y se coronó campeón tras un emocionante partido...",
+      "categoriaId": 2,
+      "estadoId": 1,
+      "autorId": 2,
+      "tags": ["deportes", "fútbol"],
+      "fechaPublicacion": "2025-03-06T19:00:00.000Z",
+      "activo": true,
+      "createdAt": "2025-03-06T09:00:00.000Z",
+      "updatedAt": "2025-03-06T18:45:00.000Z"
+    }
+  ]
+}
+
+

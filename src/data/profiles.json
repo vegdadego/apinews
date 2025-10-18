@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "nombre": "Administrador",
+    "activo": true,
+    "createdAt": "2025-01-01T10:00:00.000Z",
+    "updatedAt": "2025-01-10T12:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "nombre": "Editor",
+    "activo": true,
+    "createdAt": "2025-02-01T09:00:00.000Z",
+    "updatedAt": "2025-02-05T16:45:00.000Z"
+  }
+]
+
+

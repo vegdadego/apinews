@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "titulo": "Noticia editada",
+    "contenido": "Texto actualizado",
+    "categoriaId": 1,
+    "estadoId": 1,
+    "autorId": 1,
+    "tags": [
+      "smartphone",
+      "tecnología"
+    ],
+    "fechaPublicacion": "2025-03-05T10:30:00.000Z",
+    "activo": true,
+    "createdAt": "2025-03-04T18:00:00.000Z",
+    "updatedAt": "2025-03-05T10:25:00.000Z"
+  },
+  {
+    "titulo": "Noticia de ejemplo",
+    "contenido": "Texto de la noticia",
+    "id": 3
+  },
+  {
+    "titulo": "Noticia de ejemplo",
+    "contenido": "Texto de la noticia",
+    "id": 4
+  },
+  {
+    "titulo": "Noticia de ejemplo",
+    "contenido": "Texto de la noticia",
+    "id": 5
+  }
+]

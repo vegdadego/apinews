@@ -1,0 +1,591 @@
+{
+  "info": {
+    "name": "API Noticias MX - Tests de Roles",
+    "description": "Colección para probar autenticación, autorización y permisos por rol",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "editor_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "viewer_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "news_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Crear Usuarios",
+      "item": [
+        {
+          "name": "Crear Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('admin_token', response.token);",
+                  "    pm.test('Admin creado correctamente', () => {",
+                  "        pm.expect(response.user.perfil.nombre).to.eql('Admin');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Admin User\",\n  \"apellidos\": \"Sistema\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin123\",\n  \"perfil_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/registro",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Crear Editor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('editor_token', response.token);",
+                  "    pm.test('Editor creado correctamente', () => {",
+                  "        pm.expect(response.user.perfil.nombre).to.eql('Editor');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Editor User\",\n  \"apellidos\": \"Sistema\",\n  \"email\": \"editor@example.com\",\n  \"password\": \"Editor123\",\n  \"perfil_id\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/registro",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Crear Viewer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('viewer_token', response.token);",
+                  "    pm.test('Viewer creado con perfil por defecto', () => {",
+                  "        pm.expect(response.user.perfil.nombre).to.eql('Viewer');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Viewer User\",\n  \"apellidos\": \"Sistema\",\n  \"email\": \"viewer@example.com\",\n  \"password\": \"Viewer123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/registro",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "registro"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Verificar Roles",
+      "item": [
+        {
+          "name": "Check Role - Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Rol es Admin', () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.user.role).to.eql('Admin');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/check-role",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "check-role"]
+            }
+          }
+        },
+        {
+          "name": "Check Role - Editor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Rol es Editor', () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.user.role).to.eql('Editor');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{editor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/check-role",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "check-role"]
+            }
+          }
+        },
+        {
+          "name": "Check Role - Viewer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Rol es Viewer', () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.user.role).to.eql('Viewer');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewer_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/check-role",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "check-role"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tests Viewer (Debe Fallar - 403)",
+      "item": [
+        {
+          "name": "Viewer Crear Categoría (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 403 Forbidden', () => {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "pm.test('Mensaje de error correcto', () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.be.false;",
+                  "    pm.expect(response.message).to.include('permiso insuficiente');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Test Categoría\",\n  \"descripcion\": \"Viewer no debería poder crear esto\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categorias",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias"]
+            }
+          }
+        },
+        {
+          "name": "Viewer Crear Noticia (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 403 Forbidden', () => {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewer_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Noticia de prueba\",\n  \"contenido\": \"Viewer no debería poder crear esto\",\n  \"categoria_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/noticias",
+              "host": ["{{base_url}}"],
+              "path": ["api", "noticias"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Tests Editor (Crear y Actualizar OK)",
+      "item": [
+        {
+          "name": "Editor Crear Categoría (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 201 Created', () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.id) {",
+                  "        pm.collectionVariables.set('category_id', response.id);",
+                  "    } else if (response.data && response.data.id) {",
+                  "        pm.collectionVariables.set('category_id', response.data.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{editor_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Tecnología\",\n  \"descripcion\": \"Noticias de tecnología e innovación\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categorias",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias"]
+            }
+          }
+        },
+        {
+          "name": "Editor Actualizar Categoría (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 200 OK', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{editor_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Descripción actualizada por Editor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categorias/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", "{{category_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Editor Eliminar Categoría (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 403 Forbidden', () => {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{editor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/categorias/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", "{{category_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Editor Crear Noticia (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 201 Created', () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.id) {",
+                  "        pm.collectionVariables.set('news_id', response.id);",
+                  "    } else if (response.data && response.data.id) {",
+                  "        pm.collectionVariables.set('news_id', response.data.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{editor_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Nueva noticia tecnológica\",\n  \"contenido\": \"Contenido completo de la noticia con información relevante y detalles importantes\",\n  \"resumen\": \"Resumen de la noticia\",\n  \"categoria_id\": 1,\n  \"publicado\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/noticias",
+              "host": ["{{base_url}}"],
+              "path": ["api", "noticias"]
+            }
+          }
+        },
+        {
+          "name": "Editor Eliminar Noticia (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 403 Forbidden', () => {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{editor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/noticias/{{news_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "noticias", "{{news_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Tests Admin (Eliminar OK)",
+      "item": [
+        {
+          "name": "Admin Eliminar Noticia (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 200 OK', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/noticias/{{news_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "noticias", "{{news_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Admin Eliminar Categoría (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status es 200 OK', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/categorias/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categorias", "{{category_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

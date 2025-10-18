@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "nombre": "Ana Pérez",
+    "email": "ana.perez@example.com",
+    "perfilId": 1,
+    "activo": true,
+    "createdAt": "2025-03-01T08:15:00.000Z",
+    "updatedAt": "2025-03-02T11:20:00.000Z"
+  },
+  {
+    "id": 2,
+    "nombre": "Luis Gómez",
+    "email": "luis.gomez@example.com",
+    "perfilId": 2,
+    "activo": true,
+    "createdAt": "2025-03-10T14:00:00.000Z",
+    "updatedAt": "2025-03-12T09:40:00.000Z"
+  },
+  {
+    "id": 3,
+    "nombre": "Juan",
+    "email": "juan@correo.com",
+    "password": "baqueta2"
+  },
+  {
+    "id": 4,
+    "nombre": "Juan",
+    "email": "jfy",
+    "password": "123456"
+  },
+  {
+    "id": 5,
+    "nombre": "Juan",
+    "email": "jf",
+    "password": "123456"
+  },
+  {
+    "id": 6,
+    "nombre": "Juan",
+    "email": "si",
+    "password": "123"
+  }
+]

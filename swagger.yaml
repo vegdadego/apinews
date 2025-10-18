@@ -1,0 +1,249 @@
+openapi: 3.0.3
+info:
+  title: API Noticias MX
+  version: 1.0.0
+  description: Documentación de la API para noticias, categorías, estados, usuarios y autenticación.
+servers:
+  - url: http://localhost:3000
+tags:
+  - name: Auth
+    description: Operaciones de autenticación
+  - name: News
+    description: Operaciones sobre noticias
+  - name: Categories
+    description: Operaciones sobre categorías
+  - name: States
+    description: Operaciones sobre estados
+  - name: Users
+    description: Operaciones sobre usuarios
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+paths:
+  /auth/login:
+    post:
+      summary: Iniciar sesión
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - email
+                - password
+            example:
+              email: "usuario@correo.com"
+              password: "123456"
+      responses:
+        '200':
+          description: Sesión iniciada
+  /auth/registro:
+    post:
+      summary: Registrar usuario
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - nombre
+                - email
+                - password
+            example:
+              nombre: "Juan"
+              email: "juan@correo.com"
+              password: "123456"
+      responses:
+        '201':
+          description: Usuario registrado
+  /news:
+    get:
+      summary: Obtener todas las noticias
+      tags: [News]
+      responses:
+        '200':
+          description: Lista de noticias
+    post:
+      summary: Crear una noticia
+      tags: [News]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                contenido:
+                  type: string
+              required:
+                - titulo
+                - contenido
+            example:
+              titulo: "Noticia de ejemplo"
+              contenido: "Texto de la noticia"
+      responses:
+        '201':
+          description: Noticia creada
+  /news/{id}:
+    get:
+      summary: Obtener una noticia por ID
+      tags: [News]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Noticia
+    put:
+      summary: Actualizar una noticia por ID
+      tags: [News]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                contenido:
+                  type: string
+              required:
+                - titulo
+                - contenido
+            example:
+              titulo: "Noticia editada"
+              contenido: "Texto actualizado"
+      responses:
+        '200':
+          description: Noticia actualizada
+    delete:
+      summary: Eliminar una noticia por ID
+      tags: [News]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Noticia eliminada
+  /users:
+    get:
+      summary: Obtener todos los usuarios
+      tags: [Users]
+      responses:
+        '200':
+          description: Lista de usuarios
+    post:
+      summary: Crear un usuario
+      tags: [Users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                email:
+                  type: string
+              required:
+                - nombre
+                - email
+            example:
+              nombre: "Ana"
+              email: "ana@correo.com"
+      responses:
+        '201':
+          description: Usuario creado
+  /users/{id}:
+    get:
+      summary: Obtener un usuario por ID
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Usuario
+    put:
+      summary: Actualizar un usuario por ID
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                email:
+                  type: string
+              required:
+                - nombre
+                - email
+            example:
+              nombre: "Pedro"
+              email: "pedro@correo.com"
+      responses:
+        '200':
+          description: Usuario actualizado
+    delete:
+      summary: Eliminar un usuario por ID
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Usuario eliminado
+
+

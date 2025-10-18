@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "Tecnología",
+    "descripcion": "Noticias sobre tecnología y gadgets",
+    "activo": true,
+    "createdAt": "2025-02-20T12:00:00.000Z",
+    "updatedAt": "2025-02-22T12:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "nombre": "Deportes",
+    "descripcion": "Cobertura de eventos deportivos",
+    "activo": true,
+    "createdAt": "2025-02-21T12:00:00.000Z",
+    "updatedAt": "2025-02-23T12:00:00.000Z"
+  }
+]
+
+
